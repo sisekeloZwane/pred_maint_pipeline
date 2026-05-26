@@ -1,0 +1,20 @@
+# Data
+data/*.csv
+data/*.db
+
+# Generated outputs
+outputs/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# VS Code
+.vscode/
+
+# Environment
+.env
+venv/
+.venv/

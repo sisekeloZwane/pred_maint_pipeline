@@ -1,0 +1,61 @@
+database:
+  path: "data/maintenance.db"
+  raw_table: "raw_sensor_data"
+  clean_table: "cleaned_sensor_data"
+  features_table: "feature_data"
+  runs_table: "pipeline_runs"
+
+paths:
+  raw_csv: "data/ai4i2020.csv"
+  model: "outputs/model.joblib"
+  metrics: "outputs/metrics.json"
+  logs: "logs/pipeline.log"
+  outputs: "outputs/"
+
+ingestion:
+  expected_columns:
+    - "UDI"
+    - "Product ID"
+    - "Type"
+    - "Air temperature [K]"
+    - "Process temperature [K]"
+    - "Rotational speed [rpm]"
+    - "Torque [Nm]"
+    - "Tool wear [min]"
+    - "Machine failure"
+  drop_columns:
+    - "UDI"
+    - "Product ID"
+
+transform:
+  z_score_threshold: 4.0
+  missing_threshold: 0.30
+  type_encoding:
+    L: 0
+    M: 1
+    H: 2
+
+model:
+  target: "machine_failure"
+  test_size: 0.20
+  random_seed: 42
+  cv_folds: 5
+  n_estimators: 100
+  max_depth: 10
+  min_samples_leaf: 5
+  features:
+    - "air_temp_k"
+    - "proc_temp_k"
+    - "rot_speed_rpm"
+    - "torque_nm"
+    - "tool_wear_min"
+    - "type_encoded"
+    - "temp_diff"
+    - "power_estimate"
+    - "efficiency_ratio"
+    - "wear_rate"
+    - "heat_dissipation"
+
+pipeline:
+  schedule_minutes: 60
+  alert_threshold: 0.60
