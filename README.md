@@ -14,7 +14,7 @@ All stages read from and write to a SQLite database. Each run is logged to a `pi
 
 
 ## Project Structure
-
+```
 pred_maint/
 ├── api_server.py           
 ├── run_pipeline.py         
@@ -42,8 +42,7 @@ pred_maint/
 ├── data/                   
 ├── outputs/                
 └── logs/                  
-
-
+```
 ---
 
 ## Setup
@@ -52,28 +51,32 @@ pred_maint/
 Get `ai4i2020.csv` from [Kaggle](https://www.kaggle.com/datasets/stephanmatzka/predictive-maintenance-dataset-ai4i-2020) and place it in `data/`.
 
 **2. Install dependencies**
-
+```
 pip install -r requirements.txt
-
-
+```
 **3. Run with API server (2 terminals)**
 
-# Terminal 1
+### Terminal 1
+```
 python api_server.py
-
-# Terminal 2
+```
+### Terminal 2
+```
 python run_pipeline.py
-
+```
 
 **4. Run without API server (CSV fallback)**
+```
 python run_pipeline.py
-
+```
 **5. Other run options**
-
-python run_pipeline.py --audit      # to show pipeline run history
+```
+python run_pipeline.py --audit  # to show pipeline run history
+```
+```
 python run_pipeline.py --schedule   # to run every 60 minutes
 
-
+```
 
 ## Engineered Features
 
