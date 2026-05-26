@@ -1,8 +1,3 @@
-"""
-SQL analysis stage — runs queries against the database and saves
-results to outputs/sql_report.txt.
-"""
-
 import sqlite3
 import os
 import time
